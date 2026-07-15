@@ -1,0 +1,202 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: 'Fraunces', Georgia, serif;
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', Courier New, monospace;
+
+  /* Custom Color Tokens */
+  --color-bg-dark: #14151A;
+  --color-surface-dark: #1D1F26;
+  --color-text-primary: #ECEDF0;
+  --color-text-secondary: #8B8D98;
+  --color-accent-teal: #5EEAD4;
+  --color-accent-error: #F97066;
+}
+
+/* Base resets to match dark notebook theme by default */
+html, body {
+  background-color: var(--color-bg-dark);
+  color: var(--color-text-primary);
+  font-family: var(--font-sans);
+}
+
+/* Custom Scrollbar Styles */
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-bg-dark);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-surface-dark);
+  border-radius: 4px;
+  border: 1px solid rgba(94, 234, 212, 0.1);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-accent-teal);
+}
+
+/* Message Fade & Slide in Animation */
+@keyframes fade-slide-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-message {
+  animation: fade-slide-in 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Scanning Line Laser Animation */
+@keyframes scanning-laser {
+  0% {
+    left: -30%;
+  }
+  100% {
+    left: 100%;
+  }
+}
+
+.animate-scan-line {
+  position: relative;
+  overflow: hidden;
+}
+
+.animate-scan-line::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: -30%;
+  width: 30%;
+  height: 1.5px;
+  background: linear-gradient(90deg, transparent, var(--color-accent-teal), transparent);
+  animation: scanning-laser 1.5s infinite linear;
+}
+
+/* Markdown Annotation Prose Styling */
+.annotated-prose {
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+  line-height: 1.65;
+  color: var(--color-text-primary);
+}
+
+.annotated-prose p {
+  margin-bottom: 0.85rem;
+}
+
+.annotated-prose p:last-child {
+  margin-bottom: 0;
+}
+
+.annotated-prose ul, .annotated-prose ol {
+  margin-top: 0.25rem;
+  margin-bottom: 0.85rem;
+  padding-left: 1.5rem;
+}
+
+.annotated-prose ul {
+  list-style-type: square;
+}
+
+.annotated-prose ol {
+  list-style-type: decimal;
+}
+
+.annotated-prose li {
+  margin-bottom: 0.35rem;
+}
+
+.annotated-prose strong {
+  color: var(--color-accent-teal);
+  font-weight: 600;
+}
+
+.annotated-prose code {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  background-color: var(--color-surface-dark);
+  padding: 0.15rem 0.3rem;
+  border-radius: 4px;
+  color: var(--color-accent-teal);
+  border: 1px solid rgba(236, 237, 240, 0.05);
+}
+
+.annotated-prose pre {
+  background-color: var(--color-surface-dark);
+  border: 1px solid rgba(94, 234, 212, 0.15);
+  border-radius: 8px;
+  padding: 1rem;
+  overflow-x: auto;
+  margin-bottom: 1rem;
+}
+
+.annotated-prose pre code {
+  background-color: transparent;
+  color: inherit;
+  padding: 0;
+  border: none;
+  font-size: 0.85rem;
+}
+
+.annotated-prose a {
+  color: var(--color-accent-teal);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  transition: color 0.15s;
+}
+
+.annotated-prose a:hover {
+  opacity: 0.8;
+}
+
+/* Citation markers styles */
+.citation-sup {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--color-accent-teal);
+  cursor: pointer;
+  user-select: none;
+  transition: opacity 0.15s;
+}
+
+.citation-sup:hover {
+  opacity: 0.8;
+}
+
+/* Card Rulings for Library Index Cards */
+.index-card {
+  position: relative;
+  background-color: var(--color-surface-dark);
+  border: 1px solid rgba(236, 237, 240, 0.08);
+  border-radius: 8px;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+}
+
+.index-card::before {
+  content: '';
+  position: absolute;
+  left: 1.5rem;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background-color: rgba(94, 234, 212, 0.35); /* Thin teal vertical margin line */
+}
+
+.index-card-content {
+  padding-left: 2.5rem;
+  padding-top: 1rem;
+  padding-right: 1.25rem;
+  padding-bottom: 1rem;
+}
