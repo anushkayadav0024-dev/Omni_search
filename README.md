@@ -66,3 +66,5 @@ npm run dev
 ```
 
 Open the printed URL (typically `http://localhost:5173`) in your browser to start chatting!
+
+Author-ANUSHKA YADAV
